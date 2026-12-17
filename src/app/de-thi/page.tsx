@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DeThiPage } from "@/components/sites/ngoc-lam-anh/pages/de-thi/DeThiPage";
+import { publishedExams } from "@/lib/admin/exams";
 
 const title = "Đề thi thử HSK · Du học Ngọc Lâm Anh";
 const description = "Đề thi thử HSK và HSKK online: làm bài có giờ, chấm điểm tự động, xem đáp án và giải thích từng câu.";
@@ -21,5 +22,7 @@ export default async function Page({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const sp = await searchParams;
-  return <DeThiPage levelId={first(sp.l)} examId={first(sp.de)} />;
+  const levelId = first(sp.l);
+  const extra = levelId ? await publishedExams(levelId) : [];
+  return <DeThiPage levelId={levelId} examId={first(sp.de)} extra={extra} />;
 }

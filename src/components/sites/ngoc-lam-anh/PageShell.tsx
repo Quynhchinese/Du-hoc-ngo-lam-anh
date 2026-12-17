@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader, TopBar } from "./SiteHeader";
+import { WinterSnow } from "./WinterSnow";
 
 /**
  * Khung chung của mọi trang có header/footer (giống trang mẫu):
@@ -14,6 +15,7 @@ export function PageShell({ active, children }: { active: string; children: Reac
       <SiteHeader active={active} />
       <main>{children}</main>
       <SiteFooter />
+      <WinterSnow />
     </>
   );
 }

@@ -22,6 +22,8 @@ export type ResultRow = {
 export type Progress = {
   start: number;
   answers: Record<string, number>;
+  /** Câu viết: chữ học viên đã gõ */
+  texts?: Record<string, string>;
 };
 
 export function readRaw(key: string): string | null {

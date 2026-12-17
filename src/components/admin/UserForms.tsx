@@ -8,10 +8,11 @@ const PERM_KEYS = Object.keys(PERM_LABELS) as (keyof Perms)[];
 
 /** Mẫu quyền nhanh */
 const PRESETS: { label: string; perms: Perms }[] = [
-  { label: "Cộng tác viên viết bài (chờ duyệt)", perms: { blogWrite: true, blogPublish: false, leads: false, content: false } },
-  { label: "Biên tập viên (tự đăng & duyệt bài)", perms: { blogWrite: true, blogPublish: true, leads: false, content: false } },
-  { label: "Tư vấn tuyển sinh", perms: { blogWrite: false, blogPublish: false, leads: true, content: false } },
-  { label: "Quản lý nội dung", perms: { blogWrite: true, blogPublish: true, leads: true, content: true } },
+  { label: "Cộng tác viên viết bài (chờ duyệt)", perms: { blogWrite: true, blogPublish: false, leads: false, content: false, exams: false } },
+  { label: "Biên tập viên (tự đăng & duyệt bài)", perms: { blogWrite: true, blogPublish: true, leads: false, content: false, exams: false } },
+  { label: "Tư vấn tuyển sinh", perms: { blogWrite: false, blogPublish: false, leads: true, content: false, exams: false } },
+  { label: "Giáo viên soạn đề", perms: { blogWrite: false, blogPublish: false, leads: false, content: false, exams: true } },
+  { label: "Quản lý nội dung", perms: { blogWrite: true, blogPublish: true, leads: true, content: true, exams: true } },
 ];
 
 function PermFields({ role, perms, onChange }: { role: Role; perms: Perms; onChange: (p: Perms) => void }) {

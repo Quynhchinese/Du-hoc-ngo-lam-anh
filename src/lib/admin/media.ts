@@ -24,3 +24,22 @@ export async function readImage(key: string): Promise<{ mime: string; data: Arra
   const data = r.data instanceof ArrayBuffer ? r.data : new Uint8Array(r.data).buffer;
   return { mime: r.mime, data };
 }
+
+export const MAX_AUDIO_BYTES = 1800 * 1024;
+const AUDIO_MIMES: Record<string, string> = { "audio/mpeg": "mp3", "audio/mp3": "mp3", "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/aac": "m4a", "audio/ogg": "ogg" };
+
+/** File nghe cho đề thi (lưu trong D1, mỗi file ≤ 1,8 MB — D1 giới hạn ~2 MB/dòng). */
+export async function saveAudio(file: File, uploaderId: number): Promise<{ ok: true; url: string } | { ok: false; error: string }> {
+  const ext = AUDIO_MIMES[file.type] ?? (/\.mp3$/i.test(file.name) ? "mp3" : /\.m4a$/i.test(file.name) ? "m4a" : "");
+  if (!ext) return { ok: false, error: "Chỉ nhận file nghe MP3, M4A hoặc OGG." };
+  if (file.size > MAX_AUDIO_BYTES) return { ok: false, error: "File nghe quá lớn (tối đa 1,8 MB). Hãy cắt nhỏ theo từng câu / từng đoạn hoặc dán link https://." };
+  const b = new Uint8Array(9);
+  crypto.getRandomValues(b);
+  const key = `${Date.now().toString(36)}-${Array.from(b, (x) => x.toString(36)).join("").slice(0, 10)}.${ext}`;
+  const mime = ext === "mp3" ? "audio/mpeg" : ext === "m4a" ? "audio/mp4" : "audio/ogg";
+  await (await db())
+    .prepare("INSERT INTO media (key, mime, size, data, uploader_id) VALUES (?, ?, ?, ?, ?)")
+    .bind(key, mime, file.size, await file.arrayBuffer(), uploaderId)
+    .run();
+  return { ok: true, url: `/media/${key}` };
+}

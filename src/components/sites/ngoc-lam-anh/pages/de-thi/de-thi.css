@@ -84,3 +84,18 @@
 .pg-de-thi .dx-paper > p .btn{margin-top:0;width:auto;align-self:center}
 .pg-de-thi .rowx .acts .btn{margin-top:0;width:auto}
 @media(max-width:600px){.pg-de-thi .xv-p{font-size:17px}.pg-de-thi .dx{padding:12px 10px 50px}}
+/* HSK 3.0: ảnh, bài đọc, câu viết */
+.xv-img{display:block;max-width:min(100%,520px);max-height:360px;object-fit:contain;margin:8px 0;border:1px solid #ecdfd0;border-radius:10px;background:#fff}
+.xv-grp{margin:6px 0 12px}
+.xv-passage{white-space:pre-wrap;font-size:18px;line-height:1.9;background:#fffaf0;border:1px solid #f0dfb8;border-left:4px solid #e2b04a;border-radius:10px;padding:12px 16px;margin:8px 0}
+.xv-write{display:block;width:100%;margin-top:8px;border:1px solid #dccbb8;border-radius:10px;padding:10px 12px;font:18px/1.6 var(--sans);resize:vertical}
+.xv-write:focus{outline:2px solid #e2b04a;border-color:#e2b04a}
+
+/* Đề mẫu chính thức: bài nghe đầy đủ, đáp án chỉ có chữ cái */
+.xv-full{display:flex;flex-direction:column;gap:6px;padding:12px 14px;margin-bottom:12px;border:1px solid #e8c77a;border-radius:10px;background:#fff8e6}
+.xv-full span{font-size:14px;color:#6b5a3a}
+.xv-full audio{width:100%;max-width:560px}
+.dx-hd .xv-src{font-size:13px;color:#7a6a55;font-style:italic;margin-top:4px}
+.dx-o.xv-abc{display:flex;flex-wrap:wrap;gap:8px}
+.dx-o.xv-abc label{flex:0 0 auto;min-width:64px;justify-content:center}
+.dx-o.xv-abc label span{font-size:18px}

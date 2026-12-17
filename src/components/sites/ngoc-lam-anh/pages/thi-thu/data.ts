@@ -52,7 +52,7 @@ export const HSKK = {
 export const HSK30 = {
   zh: "新汉语水平考试",
   title: "Đề thi HSK 3.0 · 9 cấp",
-  intro: "Chuẩn trình độ tiếng Trung quốc tế mới: 3 giai đoạn sơ – trung – cao, gồm 9 cấp.",
+  intro: "Chuẩn trình độ tiếng Trung quốc tế mới: 3 giai đoạn sơ – trung – cao, gồm 9 cấp. Đề do giáo viên trung tâm soạn theo đúng cấu trúc đề thi thật.",
   columns: [
     {
       zh: "初等",
@@ -69,13 +69,13 @@ export const HSK30 = {
       cards: [
         { levelId: "hsk30-4", band: "Trung cấp", name: "Cấp 4", note: "3.245 từ · chuẩn 3.0" },
         { levelId: "hsk30-5", band: "Trung cấp", name: "Cấp 5", note: "4.316 từ · chuẩn 3.0" },
-        { band: "Trung cấp", name: "Cấp 6", note: "5.456 từ · chuẩn 3.0" },
+        { levelId: "hsk30-6", band: "Trung cấp", name: "Cấp 6", note: "5.456 từ · chuẩn 3.0" },
       ],
     },
     {
       zh: "高等",
       title: "Cao cấp",
-      cards: [{ band: "Cao cấp", name: "Cấp 7 – 9", note: "11.092 từ · chuẩn 3.0" }],
+      cards: [{ levelId: "hsk30-7", band: "Cao cấp", name: "Cấp 7 – 9", note: "11.092 từ · chuẩn 3.0" }],
     },
   ] satisfies { zh: string; title: string; cards: LevelCard[] }[],
 };
@@ -91,4 +91,16 @@ export const HSKK30 = {
     { levelId: "hskk30-5", band: "Trung cấp", name: "Nói cấp 5", note: "HSK五级口语", cta: "Vào thi nói" },
     { levelId: "hskk30-6", band: "Trung cấp", name: "Nói cấp 6", note: "HSK六级口语", cta: "Vào thi nói" },
   ] satisfies LevelCard[],
+};
+
+/** Tài liệu chính thức của Trung tâm Khảo thí Hán ngữ quốc tế (CTI) — chỉ dẫn link, không sao chép đề lên web. */
+export const OFFICIAL = {
+  zh: "官方资源",
+  title: "Đề mẫu & phòng thi thử chính thức HSK 3.0",
+  intro: "Bạn có thể làm thêm đề mẫu do CTI công bố trên trang chính thức (trang tiếng Trung / tiếng Anh).",
+  links: [
+    { label: "Phòng thi thử HSK 3.0 trên máy (cấp 1 – 9)", note: "hsk3demo-intl.chinesetest.cn", href: "https://hsk3demo-intl.chinesetest.cn/" },
+    { label: "Đề mẫu HSK 3.0 · đề thi + file nghe", note: "chinesetest.cn · mục HSK", href: "https://www.chinesetest.cn/HSK/1?type=1" },
+    { label: "Đại cương thi HSK 3.0 (bản 11/2025)", note: "PDF · từ vựng, chữ Hán, ngữ pháp", href: "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf" },
+  ],
 };

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ContentForm } from "@/components/admin/ContentForm";
+import { EffectsCard } from "@/components/admin/EffectsCard";
+import { readEffects } from "@/lib/admin/settings";
 import { COURSE_GROUPS } from "@/components/sites/ngoc-lam-anh/data";
 import { requireUser } from "@/lib/admin/session";
 import { readContent } from "@/lib/admin/site-content";
@@ -8,6 +10,7 @@ export const metadata: Metadata = { title: "Nội dung trang" };
 
 export default async function ContentPage() {
   await requireUser("content");
+  const effects = await readEffects();
   let loaded: Awaited<ReturnType<typeof readContent>> | null = null;
   let loadError = "";
   try {
@@ -22,6 +25,7 @@ export default async function ContentPage() {
       <div className="top">
         <h1>Nội dung trang web</h1>
       </div>
+      <EffectsCard snow={effects.snow} />
       {loadError && <div className="flash err">{loadError}</div>}
       {loaded?.source === "bundled" && (
         <div className="flash info">

@@ -98,6 +98,9 @@ export function SiteHeader({ active = "" }: { active?: string }) {
 
   return (
     <header className="site">
+      {/* Lớp tuyết phủ mái ngói — chỉ hiện khi bật hiệu ứng tuyết (html[data-winter]) */}
+      <span className="snow-cap" aria-hidden="true" />
+      <span className="snow-icicles" aria-hidden="true" />
       <div className="wrap">
         <a className="brand" href={href("index.html")} aria-label={`${BRAND.headerName} – ${BRAND.zh} – về trang chủ`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

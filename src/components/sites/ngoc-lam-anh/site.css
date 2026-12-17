@@ -435,3 +435,66 @@ nav.main a.m-only{display:none}
 /* Ngọc Lâm Anh: logo NLA */
 .brand img{object-fit:contain;padding:2px}
 footer.site .foot-logo{width:200px;height:auto;background:#fff;border-radius:14px;padding:10px 14px;margin-bottom:14px;border:2px solid var(--gold)}
+
+/* ===== Mùa đông: tuyết rơi + tuyết phủ mái (bật/tắt trong dashboard › Nội dung trang) ===== */
+.nla-snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:90}
+header.site .snow-cap{display:none}
+html[data-winter] header.site .snow-cap{display:block;position:absolute;left:70px;right:70px;top:-2px;height:12px;z-index:3;pointer-events:none;
+  background:
+    radial-gradient(ellipse 13px 8px at 50% 100%,#fff 62%,transparent 66%) 0 0/30px 12px repeat-x,
+    radial-gradient(ellipse 9px 6px at 50% 100%,#eef4ff 62%,transparent 66%) 15px 1px/30px 12px repeat-x,
+    linear-gradient(#fff,#fff) 0 100%/100% 3px no-repeat;
+  filter:drop-shadow(0 1px 1px rgba(60,20,20,.3))}
+@media (max-width:680px){html[data-winter] header.site .snow-cap{left:46px;right:46px;height:10px;background-size:24px 10px,24px 10px,100% 3px}}
+
+/* ===== Tuyết dày bám trên mép các khối (chỉ khi bật trang trí mùa đông) ===== */
+html[data-winter]{
+  --snow-drift:
+    radial-gradient(ellipse 27px 15px at 50% 100%,#fff 64%,transparent 68%) 0 100%/46px 18px repeat-x,
+    radial-gradient(ellipse 19px 11px at 50% 100%,#f1f6ff 64%,transparent 68%) 23px 100%/46px 14px repeat-x,
+    linear-gradient(#fff,#fff) 0 100%/100% 6px no-repeat;
+}
+html[data-winter] :is(.dh-card,.offer-card,.why,.testi,.tile,.blog-card,.lv-card,.x-card,.red-card,.infobox,.pg-home .teacher,.btn.pri,.offer-pill){position:relative}
+html[data-winter] :is(.dh-card,.offer-card,.why,.testi,.tile,.blog-card,.lv-card,.x-card,.red-card,.infobox,.pg-home .teacher)::before{
+  content:"";position:absolute;z-index:4;pointer-events:none;left:-4px;right:-4px;top:-26px;height:24px;
+  background:var(--snow-drift);border-radius:10px 10px 4px 4px;
+  filter:drop-shadow(0 0 .6px rgba(80,105,140,.75)) drop-shadow(0 2px 2px rgba(60,40,50,.28));
+}
+/* nút bấm: lớp tuyết mỏng hơn */
+html[data-winter] :is(.btn.pri,.offer-pill)::before{
+  content:"";position:absolute;z-index:2;pointer-events:none;left:16%;right:16%;top:-5px;height:11px;
+  background:
+    radial-gradient(ellipse 10px 6px at 50% 100%,#fff 66%,transparent 70%) 0 100%/18px 8px repeat-x,
+    radial-gradient(ellipse 7px 4px at 50% 100%,#eef4ff 66%,transparent 70%) 9px 100%/18px 6px repeat-x,
+    linear-gradient(#fff,#fff) 0 100%/100% 4px no-repeat;
+  border-radius:12px 12px 6px 6px;filter:drop-shadow(0 0 .5px rgba(80,105,140,.7)) drop-shadow(0 1px 1px rgba(60,30,30,.3));
+}
+/* băng rủ dưới mép header và tuyết đọng trên mép footer */
+header.site .snow-icicles{display:none}
+html[data-winter] header.site .snow-icicles{
+  display:block;position:absolute;left:0;right:0;bottom:-11px;height:12px;z-index:5;pointer-events:none;
+  background:
+    linear-gradient(#fff,#fff) 0 0/100% 3px no-repeat,
+    radial-gradient(ellipse 4px 10px at 50% 0,#fff 60%,transparent 64%) 0 0/23px 11px repeat-x,
+    radial-gradient(ellipse 3px 6px at 50% 0,#eaf3ff 60%,transparent 64%) 11px 0/37px 8px repeat-x;
+  filter:drop-shadow(0 2px 1px rgba(60,20,20,.25));
+}
+/* khung có overflow:hidden → tuyết nằm bên trong mép trên */
+html[data-winter] :is(.pg-home .teacher,div.band)::before{top:0;left:0;right:0;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;
+  background:
+    linear-gradient(#fff,#fff) 0 0/100% 6px no-repeat,
+    radial-gradient(ellipse 27px 15px at 50% 0,#fff 64%,transparent 68%) 0 0/46px 18px repeat-x,
+    radial-gradient(ellipse 19px 11px at 50% 0,#f1f6ff 64%,transparent 68%) 23px 0/46px 14px repeat-x}
+html[data-winter] div.band::before{content:"";position:absolute;z-index:1;pointer-events:none;height:24px;filter:drop-shadow(0 2px 2px rgba(60,40,50,.25))}
+/* tuyết đọng trên dải hoa văn ngay trên chân trang */
+html[data-winter] .fret{position:relative}
+html[data-winter] footer.site{position:relative}
+html[data-winter] :is(.fret:has(+ footer.site),footer.site:not(.fret + footer.site))::before{
+  content:"";position:absolute;left:0;right:0;top:-14px;height:18px;pointer-events:none;z-index:2;
+  background:var(--snow-drift);background-size:46px 18px,46px 13px,100% 6px;
+  filter:drop-shadow(0 -1px 2px rgba(60,20,20,.15));
+}
+@media (max-width:680px){
+  html[data-winter] :is(.dh-card,.offer-card,.why,.testi,.tile,.blog-card,.lv-card,.x-card,.red-card,.infobox)::before{top:-21px;height:19px}
+}
+@media print{html[data-winter] header.site .snow-icicles,html[data-winter] footer.site::before,html[data-winter] .fret::before{display:none!important}}

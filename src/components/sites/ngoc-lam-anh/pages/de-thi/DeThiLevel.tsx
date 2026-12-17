@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { BRAND, ZALO_HREF, href } from "../../data";
 import { ExamPlayer } from "./ExamPlayer";
-import { countQuestions, findLevel } from "./exams";
+import { countQuestions, findLevel, type Exam, type Level } from "./exams";
 import { stopSpeaking } from "./speech";
 import { RESULTS_KEY, parseJSON, useStored, type ResultRow } from "./storage";
 
@@ -12,8 +12,10 @@ function scoreText(r: ResultRow): string {
 }
 
 /** Danh sách đề của một cấp + khung làm bài toàn màn hình (giống de-thi.html của trang mẫu) */
-export function DeThiLevel({ levelId, examId }: { levelId?: string; examId?: string }) {
-  const level = findLevel(levelId);
+export function DeThiLevel({ levelId, examId, extra = [] }: { levelId?: string; examId?: string; extra?: Exam[] }) {
+  const base = findLevel(levelId);
+  // Đề có sẵn trong code + đề giáo viên đã đăng trong trang quản trị
+  const level: Level | undefined = base && { ...base, exams: [...base.exams, ...extra] };
   const [openId, setOpenId] = useState<string | null>(
     level && examId && level.exams.some((e) => e.id === examId) ? examId : null,
   );
@@ -77,7 +79,10 @@ export function DeThiLevel({ levelId, examId }: { levelId?: string; examId?: str
       <section className="block light" style={{ paddingTop: 26 }}>
         <div className="wrap">
           <div className="infobox">
-            Đề luyện do {BRAND.fullName} tự soạn, thi thử miễn phí. {level.format}. Kết quả được lưu ngay trên trình duyệt
+            {level.exams.some((e) => e.source)
+              ? "Gồm đề mẫu chính thức (ghi nguồn trong đề) và đề luyện của trung tâm, thi thử miễn phí."
+              : `Đề luyện do giáo viên ${BRAND.fullName} soạn theo cấu trúc đề thi thật, thi thử miễn phí.`}{" "}
+            {level.format}. Kết quả được lưu ngay trên trình duyệt
             của bạn; lưu điểm vào tài khoản học viên cần máy chủ – trung tâm sẽ bật sau.
           </div>
           <div className="rows">

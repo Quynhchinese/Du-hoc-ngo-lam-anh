@@ -5,6 +5,11 @@
 // Kiểu câu hỏi:
 //  - "choice": trắc nghiệm (cả câu Đúng/Sai). `audio` = câu tiếng Trung được đọc to bằng giọng máy (speechSynthesis).
 //  - "speak": câu thi nói HSKK — nghe/đọc đề rồi ghi âm câu trả lời; chấm điểm nói cần máy chủ.
+//  - "write": câu viết — học viên gõ câu trả lời; có `accept` thì máy tự chấm, không có thì tự đối chiếu bài mẫu.
+// Đề mẫu chính thức HSK 3.0 (样卷 của CLEC) dựng sẵn trong official-samples.ts (tự sinh bởi scripts/build-hsk30-samples.py).
+// Đề do giáo viên soạn trong trang quản trị (mục Đề thi) được lưu trong D1 và ghép vào danh sách khi hiển thị.
+
+import { OFFICIAL_SAMPLES } from "./official-samples";
 
 export type ChoiceQuestion = {
   type: "choice";
@@ -14,6 +19,10 @@ export type ChoiceQuestion = {
   pinyin?: string;
   /** Lời thoại phần nghe — được đọc bằng giọng máy, hiện ra khi xem lại bài */
   audio?: string;
+  /** File âm thanh thật (mp3) — có thì phát file này thay giọng máy */
+  audioUrl?: string;
+  /** Ảnh minh họa của câu hỏi */
+  image?: string;
   options: string[];
   /** Vị trí đáp án đúng (0 = A) */
   answer: number;
@@ -35,23 +44,52 @@ export type SpeakQuestion = {
   sampleVi?: string;
 };
 
-export type Question = ChoiceQuestion | SpeakQuestion;
+export type WriteQuestion = {
+  type: "write";
+  prompt?: string;
+  pinyin?: string;
+  audio?: string;
+  audioUrl?: string;
+  image?: string;
+  /** Các đáp án được chấp nhận (so khớp bỏ dấu câu, khoảng trắng). Để trống = không tự chấm */
+  accept: string[];
+  /** Bài mẫu / đáp án tham khảo hiện sau khi nộp */
+  sample: string;
+  explain?: string;
+};
+
+export type Question = ChoiceQuestion | SpeakQuestion | WriteQuestion;
+
+export type QuestionGroup = {
+  instructions: string;
+  /** Đoạn văn / bài đọc dùng chung cho các câu trong nhóm */
+  passage?: string;
+  /** Ảnh dùng chung (vd 6 tranh A–F cho phần nghe chọn tranh) */
+  image?: string;
+  /** File nghe dùng chung cho cả nhóm (vd một bài hội thoại dài) */
+  audioUrl?: string;
+  /** audioUrl là bài nghe đầy đủ của cả đề (phát liền như thi thật, có thanh tua, không giới hạn lượt) */
+  fullAudio?: boolean;
+  questions: Question[];
+};
 
 export type ExamSection = {
   /** "listening" | "reading" | "speaking" — dùng để tính điểm từng phần */
-  kind: "listening" | "reading" | "speaking";
+  kind: "listening" | "reading" | "writing" | "speaking";
   zh: string;
   title: string;
   /** Hướng dẫn chung cho phần này */
   instructions: string;
   /** Câu hỏi được nhóm theo từng dạng bài, mỗi nhóm có hướng dẫn riêng */
-  groups: { instructions: string; questions: Question[] }[];
+  groups: QuestionGroup[];
 };
 
 export type Exam = {
   id: string;
   title: string;
   minutes: number;
+  /** Ghi nguồn đề (vd đề mẫu chính thức) */
+  source?: string;
   /** Điểm đạt tối thiểu trên thang `scale` (để trống nếu không áp dụng) */
   pass?: number;
   /** Thang điểm quy đổi (HSK 1–2: 200 điểm) */
@@ -291,11 +329,13 @@ export const LEVELS: Level[] = [
   { id: "hskk-1", name: "HSKK sơ cấp (thi nói) · 2.0", format: "Đề thật: 27 câu · nghe nhắc lại – nghe trả lời – trả lời câu hỏi · khoảng 20 phút", speaking: true, exams: [HSKK1_DE01] },
   { id: "hskk-2", name: "HSKK trung cấp (thi nói) · 2.0", format: "Đề thật: 14 câu · nghe nhắc lại – nhìn tranh nói – trả lời câu hỏi · khoảng 21 phút", speaking: true, exams: [] },
   { id: "hskk-3", name: "HSKK cao cấp (thi nói) · 2.0", format: "Đề thật: 6 câu · nghe nhắc lại – đọc thành tiếng – trả lời câu hỏi · khoảng 24 phút", speaking: true, exams: [] },
-  { id: "hsk30-1", name: "HSK 1 · chuẩn 3.0", format: "Nghe – đọc · 500 từ vựng", exams: [] },
-  { id: "hsk30-2", name: "HSK 2 · chuẩn 3.0", format: "Nghe – đọc – viết · 1.272 từ vựng", exams: [] },
-  { id: "hsk30-3", name: "HSK 3 · chuẩn 3.0", format: "Nghe – đọc – viết · 2.245 từ vựng", exams: [] },
-  { id: "hsk30-4", name: "HSK 4 · chuẩn 3.0", format: "Nghe – đọc – viết · 3.245 từ vựng", exams: [] },
-  { id: "hsk30-5", name: "HSK 5 · chuẩn 3.0", format: "Nghe – đọc – viết · 4.316 từ vựng", exams: [] },
+  { id: "hsk30-1", name: "HSK 1 · chuẩn 3.0", format: "Đề thật: 40 câu · nghe 20 – đọc 20 · khoảng 40 phút · 500 từ vựng", exams: OFFICIAL_SAMPLES["hsk30-1"] ?? [] },
+  { id: "hsk30-2", name: "HSK 2 · chuẩn 3.0", format: "Đề thật: 60 câu · nghe 25 – đọc 25 – viết 10 · khoảng 60 phút · 1.272 từ vựng", exams: OFFICIAL_SAMPLES["hsk30-2"] ?? [] },
+  { id: "hsk30-3", name: "HSK 3 · chuẩn 3.0", format: "Đề thật: 70 câu · nghe 30 – đọc 30 – viết 10 · khoảng 83 phút · 2.245 từ vựng", exams: [] },
+  { id: "hsk30-4", name: "HSK 4 · chuẩn 3.0", format: "Đề thật: 70 câu · nghe 32 – đọc 32 – viết 6 · khoảng 85 phút · 3.245 từ vựng", exams: [] },
+  { id: "hsk30-5", name: "HSK 5 · chuẩn 3.0", format: "Đề thật: 72 câu · nghe – đọc – viết (2 bài luận) · khoảng 110 phút · 4.316 từ vựng", exams: [] },
+  { id: "hsk30-6", name: "HSK 6 · chuẩn 3.0", format: "Đề thật: 82 câu · nghe – đọc – viết (2 bài luận) · khoảng 125 phút · 5.456 từ vựng", exams: [] },
+  { id: "hsk30-7", name: "HSK 7 – 9 · chuẩn 3.0", format: "Đề thật: khoảng 91 – 98 câu · nghe – đọc – viết – dịch – nói · khoảng 200 phút · 11.092 từ vựng", exams: [] },
   { id: "hskk30-3", name: "Thi nói HSK 3.0 · cấp 3", format: "Nghe nhắc lại – nhìn tranh nói – trả lời câu hỏi", speaking: true, exams: [] },
   { id: "hskk30-4", name: "Thi nói HSK 3.0 · cấp 4", format: "Nghe kể lại – nhìn tranh nói – trả lời câu hỏi", speaking: true, exams: [] },
   { id: "hskk30-5", name: "Thi nói HSK 3.0 · cấp 5", format: "Nghe kể lại – nhìn tranh nói – trả lời câu hỏi", speaking: true, exams: [] },

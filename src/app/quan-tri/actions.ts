@@ -5,10 +5,12 @@ import { redirect } from "next/navigation";
 import { audit } from "@/lib/admin/audit";
 import { cfEnv, devLoginEnabled } from "@/lib/admin/env";
 import { deleteLead, updateLead, type LeadStatus } from "@/lib/admin/leads";
-import { saveImage } from "@/lib/admin/media";
+import { deleteExam, saveExam, type ExamInput } from "@/lib/admin/exams";
+import { saveAudio, saveImage } from "@/lib/admin/media";
 import { NO_PERMS, can, type Perms, type Role } from "@/lib/admin/perms";
 import { deletePost, rejectPost, savePost, type PostInput, type PostIntent } from "@/lib/admin/posts";
 import { createSession, destroySession, findOrBootstrapUser, getCurrentUser, LOGIN_PATH } from "@/lib/admin/session";
+import { writeEffects } from "@/lib/admin/settings";
 import { readContent, writeContent, type SiteContent } from "@/lib/admin/site-content";
 import { createUser, deleteUser, updateUser } from "@/lib/admin/users";
 
@@ -194,4 +196,49 @@ export async function saveContentAction(_: ActionState, fd: FormData): Promise<A
   await audit(user.id, "content.update", "site.json");
   revalidatePath("/quan-tri/noi-dung");
   return { ok: true, message: "Đã lưu. Web sẽ cập nhật sau khoảng 3 – 5 phút (Cloudflare đang build lại)." };
+}
+
+/* ---------- Đề thi thử ---------- */
+
+export async function saveExamAction(input: ExamInput): Promise<ActionState & { id?: number }> {
+  const user = await need("exams");
+  const r = await saveExam(user.id, input);
+  if (!r.ok) return { error: r.error };
+  await audit(user.id, input.id ? "exam.update" : "exam.create", `exam:${r.id}`, `${input.levelId} · ${input.status}`);
+  revalidatePath("/quan-tri/de-thi");
+  revalidatePath("/de-thi");
+  revalidatePath("/thi-thu");
+  return { ok: true, id: r.id, message: input.status === "published" ? "Đã lưu và đăng đề lên trang Thi thử." : "Đã lưu bản nháp." };
+}
+
+export async function deleteExamAction(id: number): Promise<ActionState> {
+  const user = await need("exams");
+  await deleteExam(id);
+  await audit(user.id, "exam.delete", `exam:${id}`);
+  revalidatePath("/quan-tri/de-thi");
+  revalidatePath("/de-thi");
+  return { ok: true };
+}
+
+/** Tải ảnh (đã nén trên trình duyệt) hoặc file nghe cho đề thi. */
+export async function uploadExamMediaAction(fd: FormData): Promise<ActionState & { url?: string }> {
+  const user = await need("exams");
+  const file = fd.get("file");
+  if (!(file instanceof File)) return { error: "Chưa chọn tệp." };
+  const r = file.type.startsWith("image/")
+    ? await saveImage(file, user.id, { w: Number(fd.get("w")) || 0, h: Number(fd.get("h")) || 0 })
+    : await saveAudio(file, user.id);
+  if (!r.ok) return { error: r.error };
+  await audit(user.id, "media.upload", r.url, "exam");
+  return { ok: true, url: r.url };
+}
+
+/* ---------- Hiệu ứng theo mùa ---------- */
+
+export async function setSnowAction(on: boolean): Promise<ActionState> {
+  const user = await need("content");
+  await writeEffects({ snow: on });
+  await audit(user.id, "effects.snow", on ? "on" : "off");
+  revalidatePath("/quan-tri/noi-dung");
+  return { ok: true, message: on ? "Đã bật tuyết rơi. Web hiện tuyết sau khoảng 1 phút." : "Đã tắt tuyết rơi. Web tắt hiệu ứng sau khoảng 1 phút." };
 }

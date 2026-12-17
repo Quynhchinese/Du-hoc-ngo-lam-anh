@@ -17,8 +17,9 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   const user = await requireUser();
   const [leads, posts] = await Promise.all([can(user, "leads") ? leadCounts() : null, can(user, "blogPublish") ? postCounts() : null]);
   const nav: NavEntry[] = [{ href: "/quan-tri", label: "Tổng quan", ic: "🏠" }];
-  if (can(user, "blogWrite")) nav.push({ href: "/quan-tri/bai-viet", label: "Bài viết", ic: "📝", count: posts?.pending });
+  if (can(user, "blogWrite")) nav.push({ href: "/quan-tri/bai-viet", label: "Bài viết", ic: "📰", count: posts?.pending });
   if (can(user, "leads")) nav.push({ href: "/quan-tri/dang-ky", label: "Đăng ký học", ic: "📋", count: leads?.new });
+  if (can(user, "exams")) nav.push({ href: "/quan-tri/de-thi", label: "Đề thi thử", ic: "📝" });
   if (can(user, "content")) nav.push({ href: "/quan-tri/noi-dung", label: "Nội dung trang", ic: "🖊" });
   if (can(user, "users")) nav.push({ href: "/quan-tri/nhan-vien", label: "Nhân viên & quyền", ic: "👥" });
 

@@ -2,3 +2,7 @@
 .pg-thi-thu .lv-card .btn{margin-top:auto;width:auto;align-self:center}
 .pg-thi-thu .lv-card small{line-height:1.4}
 .pg-thi-thu section.block{scroll-margin-top:80px}
+.pg-thi-thu .tt-off{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.pg-thi-thu .tt-off a{display:block;padding:16px 18px;border-radius:14px;background:#fff;border:1.5px solid #ecd3a0;text-decoration:none;color:#7e0a10;box-shadow:0 4px 14px rgba(120,10,16,.06)}
+.pg-thi-thu .tt-off a:hover{border-color:#e2b04a;box-shadow:0 6px 18px rgba(120,10,16,.12)}
+.pg-thi-thu .tt-off small{display:block;margin-top:4px;color:#8a7470}

@@ -11,6 +11,8 @@ export type Perms = {
   leads: boolean;
   /** Sửa nội dung trang web (liên hệ, ưu đãi, học phí) */
   content: boolean;
+  /** Soạn và đăng đề thi thử HSK */
+  exams: boolean;
 };
 
 export type Perm = keyof Perms | "users";
@@ -20,9 +22,10 @@ export const PERM_LABELS: Record<keyof Perms, { label: string; hint: string }> =
   blogPublish: { label: "Đăng & duyệt bài", hint: "Tự đăng bài, duyệt và sửa bài của người khác" },
   leads: { label: "Xử lý đăng ký học", hint: "Xem danh sách đăng ký, cập nhật trạng thái liên hệ" },
   content: { label: "Sửa nội dung trang", hint: "Liên hệ, ưu đãi, học phí hiển thị trên web" },
+  exams: { label: "Soạn đề thi", hint: "Soạn, sửa và đăng đề thi thử HSK trên trang Thi thử" },
 };
 
-export const NO_PERMS: Perms = { blogWrite: false, blogPublish: false, leads: false, content: false };
+export const NO_PERMS: Perms = { blogWrite: false, blogPublish: false, leads: false, content: false, exams: false };
 
 export type SessionUser = {
   id: number;
@@ -41,6 +44,7 @@ export function parsePerms(raw: string | null | undefined): Perms {
       blogPublish: p.blogPublish === true,
       leads: p.leads === true,
       content: p.content === true,
+      exams: p.exams === true,
     };
   } catch {
     return { ...NO_PERMS };
