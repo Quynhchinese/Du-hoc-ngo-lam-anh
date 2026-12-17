@@ -1,17 +1,8 @@
 import { CONTACT } from "../../data";
+import { TEACHERS as HOME_TEACHERS } from "../home/data";
 
-// Danh sách giáo viên lấy từ trang chủ tiengtrungchuongmy.com (mục đội ngũ giáo viên).
-// Trung tâm sửa/thêm tên tại đây (viết IN HOA như trang mẫu).
-export const TEACHERS = [
-  "BÙI THỊ KIỀU TRANG",
-  "KHUẤT THỊ XUÂN MAI",
-  "LÊ THỊ MAI HƯƠNG",
-  "NGUYỄN LAM ANH",
-  "NGUYỄN THỊ QUỲNH ANH",
-  "NGUYỄN THỊ THÚY",
-  "NGUYỄN THỊ TRANG",
-  "TỐNG THỊ THU HẰNG",
-];
+// Danh sách giáo viên lấy từ đội ngũ ở trang chủ (pages/home/data.ts › TEACHERS).
+export const TEACHERS = HOME_TEACHERS.map((t) => t.name.toLocaleUpperCase("vi"));
 
 /** Cơ sở học trực tiếp — sửa địa chỉ trong data.ts › CONTACT.address hoặc thêm cơ sở tại đây. */
 export const CAMPUSES = [CONTACT.address];

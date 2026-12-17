@@ -92,104 +92,116 @@ export const WHYS = {
 
 export type Teacher = {
   name: string;
-  photo: string;
+  /** Không có ảnh → hiện ô chữ Hán thay ảnh */
+  photo?: string;
   role: string;
   bio: string;
   chips: string[];
-  /** Trang hồ sơ trên tiengtrungchuongmy.com */
-  url: string;
 };
-
-const PROFILE = "https://tiengtrungchuongmy.com/";
 
 export const TEAM_HEAD = {
   zh: "教师团队",
   title: "Đội ngũ giáo viên",
-  intro: "Không chỉ dạy ngôn ngữ, đội ngũ giúp học viên hiểu cách tư duy, giao tiếp và sử dụng tiếng Trung trong thực tế.",
+  intro: "Giáo viên tốt nghiệp chuyên ngành tiếng Trung, có chứng chỉ HSK và nghiệp vụ sư phạm – giúp học viên hiểu cách tư duy, giao tiếp và dùng tiếng Trung trong thực tế.",
 };
 
-export const LEAD_TEACHER: Teacher & { ribbon: string } = {
-  name: "Nguyễn Thị Hằng",
-  photo: `${IMG}/nguyen-thi-hang.png`,
-  ribbon: "Giảng viên",
-  role: "Giảng viên · 8 năm giảng dạy & nghiên cứu",
-  bio: "Tốt nghiệp Đại học Hà Nội chuyên ngành Ngôn ngữ Trung Quốc (GPA 3.46), HSK6 – HSKK cao cấp. Nghiên cứu Hán ngữ hiện đại, tham gia nhiều hội thảo quốc tế và tư vấn chương trình đào tạo chuẩn NEW HSK.",
-  chips: ["HSK6", "HSKK cao cấp", "NEW HSK", "8 năm kinh nghiệm"],
-  url: `${PROFILE}giang-vien-5-thay-quan/`,
-};
-
+// Thông tin lấy từ hồ sơ giáo viên trung tâm gửi (bằng tốt nghiệp, chứng chỉ HSK, nghiệp vụ sư phạm).
+// Thêm / sửa giáo viên tại đây; ảnh đặt trong public/sites/ngoc-lam-anh/home/.
 export const TEACHERS: Teacher[] = [
   {
-    name: "Lê Thị Mai Hương",
-    photo: `${IMG}/le-thi-mai-huong.webp`,
+    name: "Tống Thị Thu Hằng",
+    photo: `${IMG}/tong-thi-thu-hang.webp`,
     role: "Giáo viên · HSK5",
-    bio: "Cử nhân loại giỏi Ngôn ngữ Trung Quốc, ĐH Sư phạm Hà Nội 2. Giải nhì cuộc thi Trí tuệ Ngoại ngữ.",
-    chips: ["HSK5", "Trẻ em", "HSK 1 – 5"],
-    url: `${PROFILE}giao-vien-le-thi-mai-huong/`,
+    bio: "Cử nhân Ngôn ngữ Trung Quốc, Viện Đại học Mở Hà Nội. Giảng dạy tiếng Trung tại Hà Nội từ năm 2018.",
+    chips: ["HSK5", "Dạy từ 2018"],
   },
   {
     name: "Nguyễn Thị Thúy",
     photo: `${IMG}/nguyen-thi-thuy.webp`,
     role: "Giáo viên · HSK6",
-    bio: "Cử nhân Ngôn ngữ Trung Quốc, Trường Đại học Hà Nội. Tham gia trại hè tại các trường ở Trung Quốc.",
-    chips: ["HSK6", "Trẻ em", "HSK 1 – 5"],
-    url: `${PROFILE}giao-vien-nguyen-thi-thuy/`,
+    bio: "Chứng chỉ HSK6 (228/300) và HSK5 (266/300).",
+    chips: ["HSK6", "HSK5 266/300"],
+  },
+  {
+    name: "Nguyễn Thị Hằng",
+    photo: `${IMG}/nguyen-thi-hang.png`,
+    role: "Giáo viên · HSK6",
+    bio: "Cử nhân Ngôn ngữ Trung Quốc loại Giỏi, Trường Đại học Hà Nội. Chứng chỉ HSK6.",
+    chips: ["HSK6", "Loại Giỏi"],
+  },
+  {
+    name: "Nguyễn Thị Nguyệt Ánh",
+    photo: `${IMG}/nguyen-thi-nguyet-anh.webp`,
+    role: "Giáo viên · HSK5",
+    bio: "HSK5 đạt 280/300; phần thi nói cao cấp 75/100.",
+    chips: ["HSK5 280/300", "Nói cao cấp"],
+  },
+  {
+    name: "Vũ Hồng Nhung",
+    photo: `${IMG}/vu-hong-nhung.webp`,
+    role: "Giáo viên · HSK5",
+    bio: "HSK5 đạt 276/300; phần thi nói cao cấp 65/100.",
+    chips: ["HSK5 276/300", "Nói cao cấp"],
   },
   {
     name: "Nguyễn Thị Quỳnh Anh",
-    photo: `${IMG}/nguyen-thi-quynh-anh.webp`,
+    photo: `${IMG}/nguyen-thi-quynh-anh-2.webp`,
+    role: "Giáo viên · Nghiệp vụ sư phạm",
+    bio: "Cử nhân Ngôn ngữ Trung Quốc loại Giỏi, Trường Đại học Hà Nội. Chứng chỉ Bồi dưỡng nghiệp vụ sư phạm, Học viện Quản lý Giáo dục.",
+    chips: ["Loại Giỏi", "Nghiệp vụ sư phạm"],
+  },
+  {
+    name: "Nguyễn Thị Trang",
+    photo: `${IMG}/nguyen-thi-trang-2.webp`,
+    role: "Giáo viên · Loại Xuất sắc",
+    bio: "Cử nhân Ngôn ngữ Trung Quốc loại Xuất sắc, Trường ĐH Sư phạm Hà Nội 2.",
+    chips: ["Loại Xuất sắc", "ĐHSP Hà Nội 2"],
+  },
+  {
+    name: "Lê Thị Mai Hương",
+    photo: `${IMG}/le-thi-mai-huong-2.webp`,
+    role: "Giáo viên · Loại Giỏi",
+    bio: "Cử nhân Ngôn ngữ Trung Quốc loại Giỏi, Trường ĐH Sư phạm Hà Nội 2.",
+    chips: ["Loại Giỏi", "ĐHSP Hà Nội 2"],
+  },
+  {
+    name: "Nguyễn Thị Hương",
+    photo: `${IMG}/nguyen-thi-huong.webp`,
     role: "Giáo viên · HSK5",
-    bio: "Cử nhân loại giỏi (GPA 3.5) Ngôn ngữ Trung Quốc, Trường Đại học Hà Nội.",
-    chips: ["HSK5", "Trẻ em", "HSK 1 – 4"],
-    url: `${PROFILE}giao-vien-nguyen-thi-quynh-anh/`,
+    bio: "Chứng chỉ HSK5 đạt 271/300.",
+    chips: ["HSK5 271/300"],
   },
   {
     name: "Khuất Thị Xuân Mai",
     photo: `${IMG}/khuat-thi-xuan-mai.png`,
-    role: "Giáo viên · HSK5",
-    bio: "Cử nhân loại giỏi (GPA 3.5) Kinh tế đối ngoại, Học viện Chính sách và Phát triển.",
-    chips: ["HSK5", "Trẻ em", "HSK 1 – 4"],
-    url: `${PROFILE}giao-vien-khuat-thi-xuan-mai/`,
+    role: "Giáo viên",
+    bio: "Cử nhân Kinh tế Quốc tế loại Giỏi, Học viện Chính sách và Phát triển.",
+    chips: ["Loại Giỏi"],
   },
   {
-    name: "Nguyễn Thị Trang",
-    photo: `${IMG}/nguyen-thi-trang.webp`,
-    role: "Giáo viên · HSK5",
-    bio: "Cử nhân loại giỏi (GPA 3.5) Trung Quốc học, Đại học Sư phạm Hà Nội.",
-    chips: ["HSK5", "Trẻ em", "HSK 1 – 4"],
-    url: `${PROFILE}giao-vien-nguyen-thi-trang-2/`,
+    name: "Tô Vinh",
+    photo: `${IMG}/to-vinh.webp`,
+    role: "Giáo viên",
+    bio: "",
+    chips: [],
   },
   {
-    name: "Bùi Thị Kiều Trang",
-    photo: `${IMG}/bui-thi-kieu-trang.webp`,
-    role: "Giáo viên · HSK5",
-    bio: "Cử nhân loại giỏi (GPA 3.5) Trung Quốc học, Đại học Phương Đông.",
-    chips: ["HSK5", "Trẻ em", "HSK 1 – 5"],
-    url: `${PROFILE}giao-vien-nguyen-thi-trang/`,
+    name: "Vũ Quỳnh Mai",
+    role: "Giáo viên · 2 bằng cử nhân",
+    bio: "Cử nhân Tiếng Trung Quốc loại Giỏi, ĐH Ngoại ngữ – ĐHQG Hà Nội; Cử nhân Giáo dục Tiểu học, ĐH Sư phạm Hà Nội 2. Từng là Trưởng phòng học thuật khu vực Hà Nội.",
+    chips: ["Loại Giỏi", "Giáo dục Tiểu học", "Trẻ em"],
   },
   {
-    name: "Nguyễn Lam Anh",
-    photo: `${IMG}/nguyen-lam-anh.jpg`,
-    role: "Giáo viên · 6 năm giảng dạy",
-    bio: "Tốt nghiệp Đại học Nam Kinh. Dạy tiếng Trung trẻ em & giao tiếp bằng phương pháp trực quan, giúp phát âm chuẩn ngay từ đầu.",
-    chips: ["Trẻ em", "Giao tiếp", "Phát âm"],
-    url: `${PROFILE}giang-vien-3-thay-minh/`,
+    name: "Biện Thị Hằng",
+    role: "Giáo viên · Sư phạm tiếng Trung",
+    bio: "Cử nhân Sư phạm Tiếng Trung, Trường ĐH Ngoại ngữ – Đại học Huế. Có kinh nghiệm phiên dịch và giảng dạy tiếng Trung.",
+    chips: ["Sư phạm tiếng Trung", "Phiên dịch"],
   },
   {
-    name: "Trần Thị Phương",
-    photo: `${IMG}/tran-thi-phuong.jpg`,
-    role: "Giáo viên · HSK5",
-    bio: "Cử nhân loại giỏi (GPA 3.56) Trung Quốc học, ĐH KHXH&NV – ĐHQGHN. Trại hè tại ĐH Hạ Môn, ĐH KH Kỹ thuật Hoa Trung.",
-    chips: ["HSK5", "Trẻ em", "HSK 1 – 3"],
-    url: `${PROFILE}giang-vien-2-co-linh/`,
-  },
-  {
-    name: "Tống Thị Thu Hằng",
-    photo: `${IMG}/tong-thi-thu-hang.webp`,
-    role: "Giáo viên · 5 năm giảng dạy",
-    bio: "Tốt nghiệp Trường Đại học Mở Hà Nội, khoa tiếng Trung, HSK5.",
-    chips: ["HSK5", "5 năm kinh nghiệm"],
-    url: `${PROFILE}giang-vien-1-thay-nam/`,
+    name: "Nguyễn Thị Thủy",
+    role: "Giáo viên · Nghiệp vụ sư phạm",
+    bio: "Cử nhân Ngôn ngữ Trung Quốc, Trường Đại học Hải Phòng. Chứng chỉ Bồi dưỡng nghiệp vụ sư phạm (ĐH Sư phạm Hà Nội 2) loại Giỏi.",
+    chips: ["Nghiệp vụ sư phạm"],
   },
 ];
 

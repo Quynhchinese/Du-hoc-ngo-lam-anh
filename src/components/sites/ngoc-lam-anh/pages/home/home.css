@@ -56,3 +56,7 @@
 /* Hoạt động: ô ảnh giữ chỗ */
 .pg-home .gallery figure.ph-img{background:var(--cloud),linear-gradient(160deg,var(--red),var(--red-dk));display:grid;place-items:center}
 .pg-home .gallery .ph-glyph{font-family:var(--brush);font-size:clamp(60px,9vw,120px);line-height:1;color:rgba(247,220,148,.3)}
+/* Giáo viên chưa có ảnh: ô lụa vàng có chữ 师 */
+.pg-home .teacher .ph-empty{display:grid;place-items:center;width:100%;aspect-ratio:4/5;border-radius:2px;
+  background:radial-gradient(circle at 50% 42%,#fff8e4,#f3dfae 70%,#e6c57f);color:#a3141c;font:400 clamp(56px,9vw,92px)/1 var(--brush);text-shadow:0 2px 0 rgba(255,255,255,.6)}
+.pg-home .team-acts{margin-top:34px;text-align:center}

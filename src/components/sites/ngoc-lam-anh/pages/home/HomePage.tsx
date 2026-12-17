@@ -1,5 +1,5 @@
 import { PageShell } from "../../PageShell";
-import { BRAND, CALL_HREF, COURSE_GROUPS, PHONE_LABEL, REGISTER_HREF, href, type Course } from "../../data";
+import { CALL_HREF, COURSE_GROUPS, PHONE_LABEL, REGISTER_HREF, href, type Course } from "../../data";
 import {
   COURSES_HEAD,
   COURSE_FEES,
@@ -8,7 +8,6 @@ import {
   GALLERY,
   GALLERY_HEAD,
   HOME_COURSE_IDS,
-  LEAD_TEACHER,
   ONLINE,
   PATH,
   STATS,
@@ -167,39 +166,18 @@ export function HomePage() {
         <section className="block red" id="doi-ngu">
           <div className="wrap">
             <Head zh={TEAM_HEAD.zh} title={TEAM_HEAD.title} intro={TEAM_HEAD.intro} />
-            <div className="lead-t">
-              <div className="ph">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={LEAD_TEACHER.photo} alt={`Giáo viên ${LEAD_TEACHER.name}`} loading="lazy" />
-                <span className="seal" aria-hidden="true">
-                  玉林
-                </span>
-                <span className="ribbon">{LEAD_TEACHER.ribbon}</span>
-              </div>
-              <div>
-                <div className="zh">{BRAND.zh}</div>
-                <h3>{LEAD_TEACHER.name}</h3>
-                <div className="role">{LEAD_TEACHER.role}</div>
-                <p className="bio">{LEAD_TEACHER.bio}</p>
-                <div className="chips">
-                  {LEAD_TEACHER.chips.map((c) => (
-                    <span key={c}>{c}</span>
-                  ))}
-                </div>
-                <div className="lead-acts">
-                  <a className="btn gold" href={href(REGISTER_HREF)}>
-                    Đăng ký học với đội ngũ giáo viên
-                  </a>
-                </div>
-              </div>
-            </div>
-            <h3 className="team-sub">Giáo viên tại trung tâm</h3>
             <div className="teachers">
               {TEACHERS.map((t) => (
-                <a className="teacher" key={t.name} href={t.url} target="_blank" rel="noopener" title={`Hồ sơ giáo viên ${t.name}`}>
+                <div className="teacher" key={t.name}>
                   <div className="ph">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.photo} alt={`Giáo viên ${t.name}`} loading="lazy" />
+                    {t.photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={t.photo} alt={`Giáo viên ${t.name}`} loading="lazy" />
+                    ) : (
+                      <span className="ph-empty" aria-hidden="true">
+                        师
+                      </span>
+                    )}
                     <span className="seal" aria-hidden="true">
                       玉林
                     </span>
@@ -208,14 +186,21 @@ export function HomePage() {
                     <b>{t.name}</b>
                     <small>{t.role}</small>
                   </div>
-                  <p className="tbio">{t.bio}</p>
-                  <div className="chips">
-                    {t.chips.map((c) => (
-                      <span key={c}>{c}</span>
-                    ))}
-                  </div>
-                </a>
+                  {t.bio && <p className="tbio">{t.bio}</p>}
+                  {t.chips.length > 0 && (
+                    <div className="chips">
+                      {t.chips.map((c) => (
+                        <span key={c}>{c}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
               ))}
+            </div>
+            <div className="team-acts">
+              <a className="btn gold" href={href(REGISTER_HREF)}>
+                Đăng ký học với đội ngũ giáo viên
+              </a>
             </div>
           </div>
         </section>

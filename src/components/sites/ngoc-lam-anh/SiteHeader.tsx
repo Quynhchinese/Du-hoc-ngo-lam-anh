@@ -131,9 +131,14 @@ export function SiteHeader({ active = "" }: { active?: string }) {
           type="button"
           aria-expanded={menuOpen}
           aria-controls="mainnav"
+          aria-label={menuOpen ? "Đóng menu" : "Mở menu"}
           onClick={() => setMenuOpen((v) => !v)}
         >
-          Menu
+          <span className="bars" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
         </button>
         <nav className={`main${menuOpen ? " open" : ""}`} id="mainnav" ref={navRef}>
           {NAV.map((item, i) =>
