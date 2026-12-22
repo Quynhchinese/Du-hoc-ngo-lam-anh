@@ -99,6 +99,23 @@ export async function publishedExams(levelId: string): Promise<Exam[]> {
   }
 }
 
+/** Toàn bộ đề đã đăng, gom theo cấp (cho trang Thi thử). */
+export async function publishedExamsAll(): Promise<Record<string, Exam[]>> {
+  try {
+    const { results } = await (await db())
+      .prepare("SELECT id, level_id, data FROM exams WHERE status = 'published' ORDER BY level_id, sort, id")
+      .all<{ id: number; level_id: string; data: string }>();
+    const out: Record<string, Exam[]> = {};
+    for (const r of results) {
+      const p = parseExamDraft(JSON.parse(r.data));
+      if (p.ok) (out[r.level_id] ??= []).push({ id: `db${r.id}`, ...p.exam });
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
 /** Số đề đã đăng theo từng cấp (cho trang Thi thử). */
 export async function publishedCounts(): Promise<Record<string, number>> {
   try {

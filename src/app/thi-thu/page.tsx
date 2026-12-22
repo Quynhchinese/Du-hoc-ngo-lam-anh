@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ThiThuPage } from "@/components/sites/ngoc-lam-anh/pages/thi-thu/ThiThuPage";
-import { publishedCounts } from "@/lib/admin/exams";
+import { publishedExamsAll } from "@/lib/admin/exams";
 
 export const dynamic = "force-dynamic";
 
@@ -15,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
-  return <ThiThuPage counts={await publishedCounts()} />;
+  return <ThiThuPage extra={await publishedExamsAll()} />;
 }

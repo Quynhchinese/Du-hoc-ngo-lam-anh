@@ -16,6 +16,7 @@ export const PAGE = {
   intro: "Làm bài như thi thật, chấm điểm tự động, xem đáp án và giải thích từng câu.",
 };
 
+/** (Không còn dùng trên trang mới; giữ để link cũ không vỡ) */
 export const JUMPS = [
   { label: "HSK 2.0", href: "#hsk20" },
   { label: "HSKK (thi nói)", href: "#hskk" },
@@ -104,3 +105,56 @@ export const OFFICIAL = {
     { label: "Đại cương thi HSK 3.0 (bản 11/2025)", note: "PDF · từ vựng, chữ Hán, ngữ pháp", href: "https://hsk.cn-bj.ufileos.com/3.0/%E6%96%B0%E7%89%88HSK%E8%80%83%E8%AF%95%E5%A4%A7%E7%BA%B21219.pdf" },
   ],
 };
+
+/** Ba khối quyền lợi dưới phòng thi mẫu */
+export const PERKS = [
+  {
+    icon: "考",
+    title: "Thi miễn phí, không cần tài khoản",
+    body: "Vào thi ngay, làm bài có giờ, nộp bài là có điểm và giải thích từng câu. Kết quả lưu trên trình duyệt này.",
+    cta: "Chọn đề thi",
+    href: "#kho-de",
+  },
+  {
+    icon: "录",
+    title: "Đăng nhập tài khoản học viên",
+    body: "Đã là học viên của trung tâm? Đăng nhập bằng tài khoản được cấp để dùng các mục dành riêng cho học viên.",
+    cta: "Đăng nhập",
+    href: "dang-nhap.html?next=thi-thu",
+  },
+  {
+    icon: "师",
+    title: "Khóa luyện thi HSK 1 – 9",
+    body: "Ôn theo lộ trình với giáo viên Trung tâm Du học Ngọc Lâm Anh, chữa đề và luyện nói HSKK trực tiếp.",
+    cta: "Đăng ký học",
+    href: "dang-ky.html",
+    hl: true,
+  },
+];
+
+export const FAQS: [string, string][] = [
+  [
+    "Thi thử trên web có mất phí không?",
+    "Không. Tất cả đề trên trang đều miễn phí, không cần đăng nhập. Bấm “Vào thi” là làm bài ngay, nộp bài là có điểm và đáp án.",
+  ],
+  [
+    "HSK 2.0 khác HSK 3.0 thế nào?",
+    "HSK 2.0 gồm 6 cấp (150 – 5.000 từ). HSK 3.0 là chuẩn mới 9 cấp chia 3 giai đoạn sơ – trung – cao, tăng phần viết, dịch và khẩu ngữ theo đại cương mới của CTI.",
+  ],
+  [
+    "Điểm bao nhiêu thì đạt HSK?",
+    "HSK 1–2 thang 200 điểm, đạt từ 120. HSK 3–6 thang 300 điểm, đạt từ 180. Phòng thi quy đổi điểm từng phần ngay khi bạn nộp bài.",
+  ],
+  [
+    "Phần nghe không phát ra tiếng?",
+    "Nhiều câu nghe dùng giọng đọc tiếng Trung của trình duyệt. Nếu máy chưa có giọng này, hãy mở bằng Edge hoặc Chrome, hoặc cài giọng Chinese trong Windows: Settings → Time & language → Speech → Add voices.",
+  ],
+  [
+    "Thi nói HSKK trên web chấm thế nào?",
+    "Bạn nghe đề rồi ghi âm câu trả lời bằng micro, sau đó nghe lại bài nói của mình và đối chiếu với bài nói mẫu. Muốn được chấm chi tiết, hãy nhắn giáo viên trung tâm.",
+  ],
+  [
+    "Kết quả thi được lưu ở đâu?",
+    "Kết quả lưu trên trình duyệt bạn đang dùng (thẻ đề hiện số lần thi và điểm cao nhất). Đổi máy hoặc xóa dữ liệu trình duyệt thì lịch sử sẽ mất.",
+  ],
+];
